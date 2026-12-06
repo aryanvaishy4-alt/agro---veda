@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact &amp; Supplier Desk | AGRO VEDA</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="logo">
+          <span class="logo-mark">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19.5 4.5C13 4.5 7.5 7.5 5.5 14C4.9 15.9 4.8 17.8 5 19.5C6.7 19.7 8.6 19.6 10.5 19C17 17 19.5 11.5 19.5 4.5Z" />
+              <path d="M5 19.5C8.5 15.5 12 12 16 9" />
+            </svg>
+          </span>
+          <span class="logo-text">AGRO<span> VEDA</span></span>
+        </a>
+
+        <ul class="nav-links" id="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="marketplace.html">Marketplace</a></li>
+          <li><a href="about.html">About &amp; B2B Trade</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button type="button" class="cart-trigger" aria-label="Open Enquiry Cart">
+            <span>Enquiries</span>
+            <span class="cart-count">0</span>
+          </button>
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">&#9776;</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <span class="badge badge-hero">Odisha Trade Desk</span>
+          <h1>Contact Us &amp; Supplier Onboarding</h1>
+          <p>
+            Reach out for bulk wholesale procurement, supplier registration, domestic distribution
+            partnerships, or export trade enquiries.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="contact-layout">
+            <div style="display: grid; gap: 18px;">
+              <div class="info-card">
+                <span class="eyebrow">Headquarters (Demo)</span>
+                <h3 style="margin-top: 8px;">Bhubaneswar Trade Office</h3>
+                <p>Agri-Business Corridor, Patia, Bhubaneswar, Odisha 751024, India</p>
+              </div>
+              <div class="info-card">
+                <span class="eyebrow">Procurement Hub</span>
+                <h3 style="margin-top: 8px;">Western Odisha Sourcing Desk</h3>
+                <p>Bargarh &amp; Sambalpur Mandi Liaison Center — Paddy, Pulses &amp; Vegetables</p>
+              </div>
+              <div class="info-card">
+                <span class="eyebrow">Direct Channels</span>
+                <h3 style="margin-top: 8px;">Trade Support</h3>
+                <p>
+                  Email: <strong>aryan.vaishy4@gmail.com</strong><br />
+                  Phone: <strong>+91 9999999999</strong><br />                    
+                </p>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <h2 style="font-size: 1.4rem; margin-bottom: 6px;">Send a Business Enquiry</h2>
+              <p style="margin-bottom: 20px;">
+                Fill in your details below. Submissions are validated with JavaScript and confirmed
+                with a reference ID (demo mode).
+              </p>
+
+              <form id="contact-form" novalidate>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="c-name">Full Name *</label>
+                    <input type="text" id="c-name" class="input" placeholder="Your full name" required />
+                  </div>
+                  <div class="field">
+                    <label for="c-email">Business Email *</label>
+                    <input type="email" id="c-email" class="input" placeholder="you@business.com" required />
+                  </div>
+                  <div class="field">
+                    <label for="c-role">Account Type *</label>
+                    <select id="c-role" class="select">
+                      <option value="Wholesale Buyer">Wholesale Buyer / Retailer</option>
+                      <option value="Supplier / FPO">Farmer / Supplier / FPO</option>
+                      <option value="Exporter / Importer">Exporter / Importer</option>
+                      <option value="Logistics Partner">Logistics / Partnership</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="c-city">City &amp; State *</label>
+                    <input type="text" id="c-city" class="input" placeholder="e.g., Bargarh, Odisha" required />
+                  </div>
+                  <div class="field form-full">
+                    <label for="c-message">Produce Requirement or Partnership Details *</label>
+                    <textarea
+                      id="c-message"
+                      class="textarea"
+                      rows="5"
+                      placeholder="Mention commodities, approximate bulk quantity (kg/quintal), or farm produce you want to list..."
+                      required
+                    ></textarea>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 16px;">
+                  Submit Trade Message
+                </button>
+                <div id="contact-feedback" class="form-feedback"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-bottom" style="margin-top: 0; border-top: none; padding-top: 0;">
+          <span>&copy; 2026 AGRO VEDA — Connecting Farms to Markets.</span>
+          <span><a href="index.html">Home</a> &middot; <a href="marketplace.html">Marketplace</a> &middot; <a href="about.html">About</a></span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
