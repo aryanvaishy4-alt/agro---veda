@@ -1,327 +1,230 @@
 /* =========================================================
-   AGRO VEDA — Product Data, DOM Filters, Cart & Forms
+   AGRO VEDA — Wholesale B2B Produce & Dates Catalog
    ========================================================= */
 
 const PRODUCTS = [
   {
-    id: "prod-rice",
-    name: "Swarna Parboiled Rice (Grade A)",
-    category: "grains",
-    categoryLabel: "Grains",
-    city: "Bargarh",
-    state: "Odisha",
-    price: 3450,
-    unit: "quintal",
-    moq: 20,
-    stock: 480,
-    grade: "Sortex 5% Broken",
-    organic: false,
-    featured: true,
-    supplier: "Hirakud Agro Mills & FPO",
-    image:
-      "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=900&q=80",
-    description:
-      "Sortex-cleaned Swarna parboiled rice milled in Bargarh. Packed in 50 kg PP bags for wholesale traders, institutional buyers, and inter-state supply.",
-  },
-  {
-    id: "prod-brinjal",
-    name: "Attabira Green Thorn Brinjal",
-    category: "vegetables",
-    categoryLabel: "Vegetables",
-    city: "Bargarh",
-    state: "Odisha",
-    price: 24,
-    unit: "kg",
-    moq: 300,
-    stock: 5400,
-    grade: "Fresh Tender Harvest",
-    organic: false,
-    featured: true,
-    supplier: "Bargarh Farmers Cooperative Union",
-    image:
-      "https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&w=900&q=80",
-    description:
-      "Renowned Bargarh canal-belt green spiny brinjals. Harvested early morning, sorted by tender grade, and crated for fresh wholesale markets.",
-  },
-  {
-    id: "prod-turmeric",
-    name: "Kandhamal Organic Turmeric Fingers",
-    category: "organic",
-    categoryLabel: "Organic",
-    city: "Phulbani",
-    state: "Odisha",
-    price: 168,
-    unit: "kg",
-    moq: 250,
-    stock: 6200,
-    grade: "Curcumin 4.5%+",
-    organic: true,
-    featured: true,
-    supplier: "Kandhamal Tribal Spice Collective",
-    image:
-      "https://images.unsplash.com/photo-1615485500704-8e990f9900f7?auto=format&fit=crop&w=900&q=80",
-    description:
-      "GI-tagged, sun-dried Kandhamal turmeric grown without synthetic pesticides. Ideal for spice processors, wholesalers, and export houses.",
-  },
-  {
-    id: "prod-mango",
-    name: "Amrapali Orchard Mangoes",
+    id: "av-1",
+    name: "Royal Apple",
     category: "fruits",
     categoryLabel: "Fruits",
-    city: "Dhenkanal",
-    state: "Odisha",
-    price: 72,
-    unit: "kg",
-    moq: 500,
-    stock: 8500,
-    grade: "Export A-Grade",
+    city: "Srinagar",
+    state: "Jammu & Kashmir",
+    price: 2000,
+    unit: "box",
+    packagingLabel: "Box",
+    netWeightKg: 22,
+    moq: 1,
+    stock: 180,
+    grade: "Grade-A Kashmir Royal",
     organic: false,
     featured: true,
-    supplier: "Utkal Orchard Growers Union",
+    supplier: "Kashmir Valley Orchard Collective",
     image:
-      "https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=900&q=80",
     description:
-      "Carbide-free harvested Amrapali mangoes graded by weight and packed in ventilated 10 kg corrugated crates for retail chains.",
+      "Crisp, sweet Kashmir Royal apples sorted for wholesale dispatch. Net produce weight is 22 kg per box.",
   },
   {
-    id: "prod-onion",
-    name: "Cured Red Onions (Medium-Bold)",
-    category: "vegetables",
-    categoryLabel: "Vegetables",
-    city: "Bolangir",
-    state: "Odisha",
-    price: 2650,
-    unit: "quintal",
-    moq: 15,
-    stock: 310,
-    grade: "45-60 mm Cured",
-    organic: false,
-    featured: true,
-    supplier: "Western Odisha Mandi Aggregators",
-    image:
-      "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?auto=format&fit=crop&w=900&q=80",
-    description:
-      "Dry-skin cured red onions sorted at 45-60 mm diameter, packed in breathable 50 kg mesh sacks for long shelf life.",
-  },
-  {
-    id: "prod-banana",
-    name: "Grand Naine (G9) Bananas",
+    id: "av-2",
+    name: "Red Gold Apple",
     category: "fruits",
     categoryLabel: "Fruits",
-    city: "Puri",
-    state: "Odisha",
-    price: 28,
-    unit: "kg",
-    moq: 1000,
-    stock: 14000,
-    grade: "Commercial G9",
+    city: "Shopian",
+    state: "Jammu & Kashmir",
+    price: 2200,
+    unit: "box",
+    packagingLabel: "Box",
+    netWeightKg: 22,
+    moq: 1,
+    stock: 150,
+    grade: "Premium Red Gold",
     organic: false,
     featured: true,
-    supplier: "Coastal Agro Fresh Ventures",
+    supplier: "Shopian Apple Producers",
     image:
-      "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1570913149827-d2ac84ab3f9a?auto=format&fit=crop&w=900&q=80",
     description:
-      "Uniform green hands harvested at 80% maturity for controlled ripening chambers in Bhubaneswar, Cuttack, and Kolkata.",
+      "Rich red color and uniform sizing. High shelf life packed in cushioned 22 kg net weight boxes.",
   },
   {
-    id: "prod-chilli",
-    name: "G4 Fresh Green Chillies",
-    category: "vegetables",
-    categoryLabel: "Vegetables",
-    city: "Sambalpur",
-    state: "Odisha",
-    price: 54,
-    unit: "kg",
-    moq: 300,
-    stock: 4200,
-    grade: "Fresh Sortex",
-    organic: false,
-    featured: true,
-    supplier: "Mahanadi Fresh Produce Co.",
-    image:
-      "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=900&q=80",
-    description:
-      "High-pungency dark-green chillies harvested and sorted daily at farm collection centers for wholesale mandis.",
-  },
-  {
-    id: "prod-drumstick",
-    name: "Organic Desi Drumsticks (Moringa)",
-    category: "vegetables",
-    categoryLabel: "Vegetables",
-    city: "Sambalpur",
-    state: "Odisha",
-    price: 48,
-    unit: "kg",
-    moq: 200,
-    stock: 2800,
-    grade: "Straight Tender 18-22 inch",
-    organic: true,
-    featured: true,
-    supplier: "Sambalpur Horticulture Cluster",
-    image:
-      "https://images.unsplash.com/photo-1628771065518-0d82f1938462?auto=format&fit=crop&w=900&q=80",
-    description:
-      "Tender, straight moringa pods bundled in 10 kg ventilated crates. Preferred by restaurants and city mandi distributors.",
-  },
-  {
-    id: "prod-pomegranate",
-    name: "Bhagwa Pomegranates (Ruby Grade)",
+    id: "av-3",
+    name: "Pomegranate",
     category: "fruits",
     categoryLabel: "Fruits",
-    city: "Koraput",
-    state: "Odisha",
-    price: 118,
-    unit: "kg",
-    moq: 400,
-    stock: 3600,
-    grade: "250-350g / Fruit",
+    city: "Solapur",
+    state: "Maharashtra",
+    price: 2970,
+    unit: "crate",
+    packagingLabel: "Crate",
+    netWeightKg: 22,
+    moq: 1,
+    stock: 220,
+    grade: "Bhagwa Premium",
     organic: false,
-    featured: false,
-    supplier: "Eastern Ghats Fruit Growers FPO",
+    featured: true,
+    supplier: "Maharashtra Agro Mandi Syndicate",
     image:
       "https://images.unsplash.com/photo-1541344999736-83eca872f242?auto=format&fit=crop&w=900&q=80",
     description:
-      "High-Brix Bhagwa pomegranates packed in cushioned 4 kg export cartons suitable for supermarkets and domestic air cargo.",
+      "Glossy, deep-red Bhagwa pomegranates from Maharashtra fruit belts. Net weight is 22 kg per crate.",
   },
   {
-    id: "prod-watermelon",
-    name: "Mahanadi Riverbed Watermelon",
+    id: "av-4",
+    name: "Orange",
     category: "fruits",
     categoryLabel: "Fruits",
-    city: "Cuttack",
-    state: "Odisha",
-    price: 18,
-    unit: "kg",
-    moq: 1500,
-    stock: 22000,
-    grade: "Grade-1 (4-7 kg / fruit)",
+    city: "Nagpur",
+    state: "Maharashtra",
+    price: 1300,
+    unit: "crate",
+    packagingLabel: "Crate",
+    netWeightKg: 22,
+    moq: 1,
+    stock: 310,
+    grade: "Table Nagpur Mandarin",
     organic: false,
-    featured: false,
-    supplier: "Cuttack Riverbed Agro Union",
+    featured: true,
+    supplier: "Vidarbha Citrus Growers FPO",
     image:
-      "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1582979512210-99b6a53386f9?auto=format&fit=crop&w=900&q=80",
     description:
-      "Sweet, crisp riverbed watermelons. Direct farm-gate truckloading for fruit wholesalers across Eastern India.",
+      "Fresh, juicy Nagpur mandarin oranges graded and packed in ventilated 22 kg net weight crates.",
   },
   {
-    id: "prod-guava",
-    name: "L-49 Sardar Fresh Guava",
+    id: "av-5",
+    name: "Sugar Apple (Custard Apple)",
     category: "fruits",
     categoryLabel: "Fruits",
-    city: "Nuapada",
-    state: "Odisha",
-    price: 42,
-    unit: "kg",
-    moq: 400,
-    stock: 6500,
-    grade: "Semi-Ripe Table Grade",
+    city: "Pune",
+    state: "Maharashtra",
+    price: 1800,
+    unit: "crate",
+    packagingLabel: "Crate",
+    netWeightKg: 20,
+    moq: 1,
+    stock: 140,
+    grade: "Semi-Ripe Bold",
     organic: false,
-    featured: false,
-    supplier: "Nuapada Orchard Producers",
+    featured: true,
+    supplier: "Western Maharashtra Horticulture FPO",
     image:
-      "https://images.unsplash.com/photo-1536511135899-79a61e3895e7?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=900&q=80",
     description:
-      "Semi-ripe Lucknow-49 guavas with thick white pulp, packed in 20 kg foam-lined crates to resist transit damage.",
+      "Aromatic sugar apples (sitaphal) packed at breaker stage in padded 20 kg net weight crates to minimize bruising.",
   },
   {
-    id: "prod-potato",
-    name: "Cold-Storage Jyoti Potatoes",
-    category: "vegetables",
-    categoryLabel: "Vegetables",
-    city: "Cuttack",
-    state: "Odisha",
+    id: "av-6",
+    name: "Strawberry (6x250g Carton)",
+    category: "fruits",
+    categoryLabel: "Fruits",
+    city: "Mahabaleshwar",
+    state: "Maharashtra",
+    price: 550,
+    unit: "carton",
+    packagingLabel: "Carton",
+    netWeightKg: 1.5,
+    packBreakdown: "6 boxes of 250g each",
+    moq: 1,
+    stock: 260,
+    grade: "Sweet Red Winter Harvest",
+    organic: true,
+    featured: true,
+    supplier: "Mahabaleshwar Berry Producers",
+    image:
+      "https://images.unsplash.com/photo-1518635017498-87f514b751ba?auto=format&fit=crop&w=900&q=80",
+    description:
+      "Freshly picked Mahabaleshwar strawberries. Each master carton contains 6 individual retail punnets of 250g (1.5 kg total).",
+  },
+  {
+    id: "av-7",
+    name: "Grapes (Seeded)",
+    category: "fruits",
+    categoryLabel: "Fruits",
+    city: "Nashik",
+    state: "Maharashtra",
+    price: 700,
+    unit: "crate",
+    packagingLabel: "Crate",
+    netWeightKg: 9,
+    moq: 1,
+    stock: 350,
+    grade: "Bold Seeded Cluster",
+    organic: false,
+    featured: false,
+    supplier: "Nashik Grape Aggregators",
+    image:
+      "https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=900&q=80",
+    description:
+      "Firm, sweet seeded table grapes harvested from Nashik vineyards. Net fruit weight without crate is 9 kg.",
+  },
+  {
+    id: "av-8",
+    name: "Grapes (Seedless)",
+    category: "fruits",
+    categoryLabel: "Fruits",
+    city: "Nashik",
+    state: "Maharashtra",
+    price: 900,
+    unit: "crate",
+    packagingLabel: "Crate",
+    netWeightKg: 9,
+    moq: 1,
+    stock: 420,
+    grade: "Export Thompson Seedless",
+    organic: false,
+    featured: false,
+    supplier: "Nashik Grape Aggregators",
+    image:
+      "https://images.unsplash.com/photo-1599819177626-b50f9dd21c9b?auto=format&fit=crop&w=900&q=80",
+    description:
+      "Crisp, sweet Thompson seedless green grapes graded for uniform bunch size. Net weight without crate is 9 kg.",
+  },
+  {
+    id: "av-9",
+    name: "Muzafati Dates",
+    category: "dates",
+    categoryLabel: "Dates",
+    city: "Kandla",
+    state: "Gujarat",
     price: 1950,
-    unit: "quintal",
-    moq: 25,
-    stock: 600,
-    grade: "Medium Table Grade",
+    unit: "box",
+    packagingLabel: "Master Box",
+    netWeightKg: 10,
+    packBreakdown: "20 boxes of 500g each",
+    moq: 1,
+    stock: 200,
+    grade: "Soft Black Rotab",
     organic: false,
-    featured: false,
-    supplier: "Cuttack Agro Cold Chain",
+    featured: true,
+    supplier: "Gujarat Port Import-Trade Hub",
     image:
-      "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1559181567-c3190ca9959b?auto=format&fit=crop&w=900&q=80",
     description:
-      "Uniform skin-set Jyoti potatoes stored in temperature-regulated facilities and dispatched in 50 kg jute bags.",
+      "Moist, dark-black soft Muzafati dates. Master wholesale pack weighs 10 kg and contains 20 retail consumer packs of 500g each.",
   },
   {
-    id: "prod-tomato",
-    name: "Hybrid Desi Tomatoes (Firm Red)",
-    category: "vegetables",
-    categoryLabel: "Vegetables",
-    city: "Keonjhar",
-    state: "Odisha",
-    price: 32,
-    unit: "kg",
-    moq: 600,
-    stock: 9200,
-    grade: "Crate Packed",
+    id: "av-10",
+    name: "Kimia Dates",
+    category: "dates",
+    categoryLabel: "Dates",
+    city: "Kandla",
+    state: "Gujarat",
+    price: 2100,
+    unit: "box",
+    packagingLabel: "Master Box",
+    netWeightKg: 10,
+    packBreakdown: "12 boxes of 800g each",
+    moq: 1,
+    stock: 180,
+    grade: "Premium Gold Kimia",
     organic: false,
-    featured: false,
-    supplier: "Keonjhar Valley Farmers Coop",
+    featured: true,
+    supplier: "Gujarat Port Import-Trade Hub",
     image:
-      "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=900&q=80",
+      "https://images.unsplash.com/photo-1627999882654-209804c7a6e7?auto=format&fit=crop&w=900&q=80",
     description:
-      "Firm, breaker-stage tomatoes packed in 25 kg plastic crates to minimize bruising during inter-city transport.",
-  },
-  {
-    id: "prod-cauliflower",
-    name: "Snowball Fresh Cauliflower",
-    category: "vegetables",
-    categoryLabel: "Vegetables",
-    city: "Khordha",
-    state: "Odisha",
-    price: 36,
-    unit: "kg",
-    moq: 400,
-    stock: 5100,
-    grade: "Compact White Curd",
-    organic: false,
-    featured: false,
-    supplier: "Khordha Green Belt Aggregators",
-    image:
-      "https://images.unsplash.com/photo-1568584711075-3d021a7c3ca3?auto=format&fit=crop&w=900&q=80",
-    description:
-      "Trimmed, compact white curds harvested at dawn for Bhubaneswar, Cuttack, and Puri institutional kitchens.",
-  },
-  {
-    id: "prod-ginger",
-    name: "Koraput Fresh Hill Ginger",
-    category: "vegetables",
-    categoryLabel: "Vegetables",
-    city: "Koraput",
-    state: "Odisha",
-    price: 95,
-    unit: "kg",
-    moq: 300,
-    stock: 4500,
-    grade: "Washed Bold Rhizomes",
-    organic: true,
-    featured: false,
-    supplier: "Koraput Organic Hill Producers",
-    image:
-      "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=900&q=80",
-    description:
-      "Aromatic highland fresh ginger washed and dried, packed in 30 kg gunny sacks for wholesale spice traders.",
-  },
-  {
-    id: "prod-moong",
-    name: "Unpolished Odisha Green Moong Dal",
-    category: "pulses",
-    categoryLabel: "Pulses",
-    city: "Nayagarh",
-    state: "Odisha",
-    price: 9600,
-    unit: "quintal",
-    moq: 10,
-    stock: 190,
-    grade: "Machine Cleaned",
-    organic: true,
-    featured: false,
-    supplier: "Nayagarh Pulse Millers FPO",
-    image:
-      "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?auto=format&fit=crop&w=900&q=80",
-    description:
-      "Unpolished whole and split green moong lots cleaned with gravity separators for retail packers and wholesale buyers.",
+      "Glossy, tender premium Kimia dates. Master wholesale packaging weighs 10 kg and contains 12 consumer cartons of 800g each.",
   },
 ];
 
@@ -375,12 +278,17 @@ function showToast(message) {
 }
 
 function createProductCardHTML(p) {
+  const packInfo = p.packBreakdown
+    ? p.packBreakdown
+    : `${p.netWeightKg} kg net / ${p.packagingLabel.toLowerCase()}`;
+
   return `
     <article class="product-card">
       <div class="product-media" onclick="openProductModal('${p.id}')">
         <img src="${p.image}" alt="${p.name}" loading="lazy" />
         <div class="product-badges">
           <span class="badge badge-forest">${p.categoryLabel}</span>
+          <span class="badge badge-neutral">${p.netWeightKg} kg Net</span>
           ${p.organic ? '<span class="badge badge-earth">Organic</span>' : ""}
         </div>
       </div>
@@ -395,20 +303,20 @@ function createProductCardHTML(p) {
             <span class="metric-unit">/${p.unit}</span>
           </div>
           <div>
-            <span class="metric-label">Min. Order (MOQ)</span>
-            <span class="metric-value">${p.moq} <span class="metric-unit">${p.unit}</span></span>
+            <span class="metric-label">Pack Specs</span>
+            <span class="metric-value" style="font-size:0.85rem;">${packInfo}</span>
           </div>
         </div>
         <div class="product-footer">
           <span class="supplier-name" title="${p.supplier}">&#10003; ${p.supplier}</span>
-          <span class="metric-label">Stock: ${p.stock} ${p.unit}</span>
+          <span class="metric-label">MOQ: ${p.moq} ${p.unit}</span>
         </div>
         <div class="product-card-actions">
           <button type="button" class="btn btn-outline btn-sm" style="flex:1" onclick="openProductModal('${p.id}')">
             Details
           </button>
           <button type="button" class="btn btn-primary btn-sm" style="flex:1.2" onclick="addToCart('${p.id}')">
-            + Add to Enquiry
+            + Add ${p.packagingLabel}
           </button>
         </div>
       </div>
@@ -419,7 +327,7 @@ function createProductCardHTML(p) {
 function renderHomeProducts() {
   const container = document.getElementById("home-featured-products");
   if (!container) return;
-  const featured = PRODUCTS.filter((p) => p.featured).slice(0, 8);
+  const featured = PRODUCTS.filter((p) => p.featured);
   container.innerHTML = featured.map(createProductCardHTML).join("");
 }
 
@@ -435,14 +343,33 @@ function initMarketplace() {
   const resetBtn = document.getElementById("filter-reset");
   const countEl = document.getElementById("results-count");
 
-  if (citySelect && citySelect.options.length <= 1) {
-    const cities = [...new Set(PRODUCTS.map((p) => p.city))].sort();
-    cities.forEach((city) => {
+  if (categorySelect) {
+    categorySelect.innerHTML = `
+      <option value="all">All Categories</option>
+      <option value="fruits">Fresh Fruits</option>
+      <option value="dates">Imported Dates</option>
+    `;
+  }
+
+  if (citySelect) {
+    const statesAndCities = [...new Set(PRODUCTS.map((p) => p.state))].sort();
+    citySelect.innerHTML = `<option value="all">All Regions</option>`;
+    statesAndCities.forEach((st) => {
       const opt = document.createElement("option");
-      opt.value = city;
-      opt.textContent = city;
+      opt.value = st;
+      opt.textContent = st;
       citySelect.appendChild(opt);
     });
+  }
+
+  if (priceSelect) {
+    const label = priceSelect.previousElementSibling;
+    if (label) label.textContent = "Packaging Unit";
+    priceSelect.innerHTML = `
+      <option value="all">All Packages</option>
+      <option value="box">Boxes / Cartons</option>
+      <option value="crate">Crates (22 kg & 9 kg)</option>
+    `;
   }
 
   const params = new URLSearchParams(window.location.search);
@@ -454,8 +381,8 @@ function initMarketplace() {
   function applyFilters() {
     const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
     const cat = categorySelect ? categorySelect.value : "all";
-    const city = citySelect ? citySelect.value : "all";
-    const priceBand = priceSelect ? priceSelect.value : "all";
+    const stateOrCity = citySelect ? citySelect.value : "all";
+    const packUnit = priceSelect ? priceSelect.value : "all";
     const sortBy = sortSelect ? sortSelect.value : "default";
 
     let filtered = PRODUCTS.filter((p) => {
@@ -463,17 +390,14 @@ function initMarketplace() {
         !q ||
         p.name.toLowerCase().includes(q) ||
         p.city.toLowerCase().includes(q) ||
+        p.state.toLowerCase().includes(q) ||
         p.supplier.toLowerCase().includes(q) ||
         p.categoryLabel.toLowerCase().includes(q);
       const matchesCat = cat === "all" || p.category === cat;
-      const matchesCity = city === "all" || p.city === city;
+      const matchesLocation = stateOrCity === "all" || p.state === stateOrCity || p.city === stateOrCity;
+      const matchesPack = packUnit === "all" || p.unit === packUnit || (packUnit === "box" && p.unit === "carton");
 
-      let matchesPrice = true;
-      if (priceBand === "under-100") matchesPrice = p.unit === "kg" && p.price <= 100;
-      else if (priceBand === "100-500") matchesPrice = p.unit === "kg" && p.price > 100;
-      else if (priceBand === "quintal") matchesPrice = p.unit === "quintal";
-
-      return matchesQuery && matchesCat && matchesCity && matchesPrice;
+      return matchesQuery && matchesCat && matchesLocation && matchesPack;
     });
 
     if (sortBy === "price-asc") {
@@ -481,7 +405,7 @@ function initMarketplace() {
     } else if (sortBy === "price-desc") {
       filtered.sort((a, b) => b.price - a.price);
     } else if (sortBy === "moq-asc") {
-      filtered.sort((a, b) => a.moq - b.moq);
+      filtered.sort((a, b) => a.netWeightKg - b.netWeightKg);
     }
 
     if (countEl) {
@@ -491,8 +415,8 @@ function initMarketplace() {
     if (filtered.length === 0) {
       grid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
-          <h3>No matching wholesale lots found</h3>
-          <p>Try clearing one of your filters or searching a different Odisha city or produce item.</p>
+          <h3>No matching produce lots found</h3>
+          <p>Try clearing your filters or search keywords.</p>
           <button type="button" class="btn btn-primary btn-sm" id="empty-reset-btn">Reset All Filters</button>
         </div>
       `;
@@ -550,26 +474,29 @@ window.openProductModal = function (productId) {
     <div class="modal-grid">
       <img src="${p.image}" alt="${p.name}" class="modal-image" />
       <div class="modal-content">
-        <div style="display:flex; gap:8px; margin-bottom:10px;">
+        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
           <span class="badge badge-forest">${p.categoryLabel}</span>
+          <span class="badge badge-neutral">${p.packagingLabel}</span>
           ${p.organic ? '<span class="badge badge-earth">Organic</span>' : ""}
         </div>
         <h2 id="modal-product-title" style="font-size:1.45rem;">${p.name}</h2>
         <p style="font-size:0.9rem; color:var(--text-muted); margin-top:8px;">${p.description}</p>
         <div class="spec-list">
-          <div class="spec-row"><span>Origin Hub</span><strong>${p.city}, ${p.state}</strong></div>
+          <div class="spec-row"><span>Origin Region</span><strong>${p.city}, ${p.state}</strong></div>
           <div class="spec-row"><span>Wholesale Price</span><strong>${formatINR(p.price)} / ${p.unit}</strong></div>
+          <div class="spec-row"><span>Net Weight (Without Tare)</span><strong>${p.netWeightKg} kg</strong></div>
+          ${p.packBreakdown ? `<div class="spec-row"><span>Internal Pack</span><strong>${p.packBreakdown}</strong></div>` : ""}
           <div class="spec-row"><span>Minimum Order (MOQ)</span><strong>${p.moq} ${p.unit}</strong></div>
-          <div class="spec-row"><span>Available Stock</span><strong>${p.stock} ${p.unit}</strong></div>
-          <div class="spec-row"><span>Quality Grade</span><strong>${p.grade}</strong></div>
-          <div class="spec-row"><span>Verified Supplier</span><strong>${p.supplier}</strong></div>
+          <div class="spec-row"><span>Available Stock</span><strong>${p.stock} ${p.unit}s</strong></div>
+          <div class="spec-row"><span>Grade</span><strong>${p.grade}</strong></div>
+          <div class="spec-row"><span>Supplier Hub</span><strong>${p.supplier}</strong></div>
         </div>
         <div class="field" style="margin-bottom:14px;">
-          <label for="modal-qty">Required Bulk Quantity (${p.unit}, min ${p.moq})</label>
+          <label for="modal-qty">Required Units (${p.unit}s, min ${p.moq})</label>
           <input id="modal-qty" type="number" class="input" min="${p.moq}" max="${p.stock}" value="${p.moq}" />
         </div>
         <button type="button" class="btn btn-primary btn-block" onclick="addModalProductToCart('${p.id}')">
-          Add to Bulk Enquiry Cart
+          Add ${p.packagingLabel} to Bulk Enquiry
         </button>
       </div>
     </div>
@@ -606,7 +533,7 @@ function ensureDrawerMarkup() {
     <div class="drawer-header">
       <div>
         <h3 style="font-size:1.1rem;">Bulk Enquiry Desk</h3>
-        <small style="color:var(--text-muted);">Saved locally in browser (Demo)</small>
+        <small style="color:var(--text-muted);">Gandhi Chowk, Bargarh Trade Desk</small>
       </div>
       <button type="button" class="btn btn-outline btn-sm" onclick="closeCartDrawer()">Close</button>
     </div>
@@ -655,7 +582,7 @@ window.addToCart = function (productId, customQty) {
     cart.push({ id: productId, qty: customQty ? Math.max(product.moq, customQty) : product.moq });
   }
   saveCart(cart);
-  showToast(`Added ${product.name} to enquiry cart`);
+  showToast(`Added ${product.name} to enquiry`);
 };
 
 window.updateCartQty = function (productId, newVal) {
@@ -689,12 +616,12 @@ function renderDrawerContent() {
 
   if (activeDrawerTab === "history") {
     const history = getHistory();
-    footer.innerHTML = `<p style="font-size:0.8rem; color:var(--text-muted);">Enquiries are stored locally for college demo verification.</p>`;
+    footer.innerHTML = `<p style="font-size:0.8rem; color:var(--text-muted);">Enquiries recorded for college project verification.</p>`;
     if (history.length === 0) {
       body.innerHTML = `
         <div class="empty-state">
           <h3>No enquiries submitted yet</h3>
-          <p>Add wholesale products to your cart and submit a bulk enquiry to track it here.</p>
+          <p>Add wholesale boxes or crates and submit your order to track it here.</p>
         </div>
       `;
       return;
@@ -710,9 +637,9 @@ function renderDrawerContent() {
           </div>
           <p style="color:var(--text-muted); margin-bottom:6px;">${h.businessName} (${h.city}) &middot; ${h.date}</p>
           <ul style="padding-left:16px; margin-bottom:8px;">
-            ${h.items.map((i) => `<li>${i.name} — ${i.qty} ${i.unit}</li>`).join("")}
+            ${h.items.map((i) => `<li>${i.name} — ${i.qty} ${i.unit}s (${i.totalKg} kg net)</li>`).join("")}
           </ul>
-          <strong>Est. Lot Value: ${formatINR(h.estimatedTotal)}</strong>
+          <strong>Total Net Weight: ${h.totalKg} kg &middot; ${formatINR(h.estimatedTotal)}</strong>
         </div>
       `
       )
@@ -725,7 +652,7 @@ function renderDrawerContent() {
     body.innerHTML = `
       <div class="empty-state">
         <h3>Your enquiry cart is empty</h3>
-        <p>Browse Odisha wholesale lots and add items to build a structured B2B enquiry.</p>
+        <p>Browse our live wholesale fruits and dates lots to build an enquiry.</p>
         <a href="marketplace.html" class="btn btn-primary btn-sm">Explore Marketplace</a>
       </div>
     `;
@@ -734,27 +661,35 @@ function renderDrawerContent() {
   }
 
   let estimatedTotal = 0;
+  let totalKg = 0;
+
   body.innerHTML = cart
     .map((entry) => {
       const p = PRODUCTS.find((item) => item.id === entry.id);
       if (!p) return "";
       const subtotal = p.price * entry.qty;
+      const lineKg = p.netWeightKg * entry.qty;
       estimatedTotal += subtotal;
+      totalKg += lineKg;
+
       return `
         <div class="cart-item">
           <div class="cart-item-top">
             <div>
               <div class="cart-item-title">${p.name}</div>
-              <small style="color:var(--text-muted);">${p.city} &middot; ${formatINR(p.price)}/${p.unit} (MOQ: ${p.moq})</small>
+              <small style="color:var(--text-muted);">${p.city}, ${p.state} &middot; ${formatINR(p.price)}/${p.unit}</small>
             </div>
             <button type="button" class="cart-remove" onclick="removeFromCart('${p.id}')">Remove</button>
           </div>
           <div class="cart-controls">
             <label style="font-size:0.8rem; color:var(--text-muted);">
-              Qty (${p.unit}):
+              ${p.packagingLabel}s:
               <input type="number" class="qty-input" min="${p.moq}" value="${entry.qty}" onchange="updateCartQty('${p.id}', this.value)" />
             </label>
-            <strong style="font-size:0.9rem;">${formatINR(subtotal)}</strong>
+            <div style="text-align:right;">
+              <strong style="font-size:0.9rem; display:block;">${formatINR(subtotal)}</strong>
+              <small style="color:var(--text-muted);">${lineKg} kg net</small>
+            </div>
           </div>
         </div>
       `;
@@ -762,6 +697,10 @@ function renderDrawerContent() {
     .join("");
 
   footer.innerHTML = `
+    <div style="display:flex; justify-content:space-between; font-size:0.84rem; color:var(--text-muted); margin-bottom:4px;">
+      <span>Total Net Produce Weight</span>
+      <span>${totalKg.toLocaleString("en-IN")} kg</span>
+    </div>
     <div style="display:flex; justify-content:space-between; margin-bottom:12px; font-weight:700;">
       <span>Estimated Wholesale Value</span>
       <span>${formatINR(estimatedTotal)}</span>
@@ -784,7 +723,9 @@ function renderDrawerContent() {
     const detailedItems = cart
       .map((entry) => {
         const p = PRODUCTS.find((item) => item.id === entry.id);
-        return p ? { name: p.name, qty: entry.qty, unit: p.unit, price: p.price } : null;
+        return p
+          ? { name: p.name, qty: entry.qty, unit: p.unit, totalKg: p.netWeightKg * entry.qty, price: p.price }
+          : null;
       })
       .filter(Boolean);
 
@@ -795,6 +736,7 @@ function renderDrawerContent() {
       phone,
       date: new Date().toLocaleDateString("en-IN"),
       status: "Pending Review",
+      totalKg,
       estimatedTotal,
       items: detailedItems,
     };
@@ -835,7 +777,7 @@ function initContactForm() {
     localStorage.setItem(CONTACT_KEY, JSON.stringify(existing));
 
     feedback.className = "form-feedback success";
-    feedback.textContent = `Thank you, ${name}. Your ${role} enquiry (${refId}) has been recorded for our Odisha Trade Desk (demo confirmation).`;
+    feedback.textContent = `Thank you, ${name}. Your ${role} enquiry (${refId}) has been recorded for our Bargarh Trade Desk.`;
     form.reset();
     showToast(`Message ${refId} sent`);
   });
