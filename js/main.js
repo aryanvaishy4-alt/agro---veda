@@ -1,4 +1,4 @@
-//* =========================================================
+/* =========================================================
    AGRO VEDA — Wholesale B2B Produce & Dates Catalog
    ========================================================= */
 
@@ -134,7 +134,7 @@ const PRODUCTS = [
     image:
       "https://images.unsplash.com/photo-1518635017498-87f514b751ba?auto=format&fit=crop&w=900&q=80",
     description:
-      "Freshly picked Mahabaleshwar strawberries. Each master carton contains 6 individual retail punnets of 250g (1.5 kg total).",
+      "Freshly picked Mahabaleshwar strawberries. Master carton contains 6 individual retail punnets of 250g (1.5 kg total).",
   },
   {
     id: "av-7",
@@ -343,61 +343,62 @@ function initMarketplace() {
   const resetBtn = document.getElementById("filter-reset");
   const countEl = document.getElementById("results-count");
 
+  // Populate Categories safely
   if (categorySelect) {
     categorySelect.innerHTML = `
       <option value="all">All Categories</option>
       <option value="fruits">Fresh Fruits</option>
-      <option value="dates">Imported Dates</option>
+      <option value="dates">Dates</option>
     `;
   }
 
+  // Populate Cities / States dynamically
   if (citySelect) {
-    const statesAndCities = [...new Set(PRODUCTS.map((p) => p.state))].sort();
-    citySelect.innerHTML = `<option value="all">All Regions</option>`;
-    statesAndCities.forEach((st) => {
+    const locations = [...new Set(PRODUCTS.map((p) => `${p.city} (${p.state})`))].sort();
+    citySelect.innerHTML = `<option value="all">All Origin Cities</option>`;
+    locations.forEach((loc) => {
       const opt = document.createElement("option");
-      opt.value = st;
-      opt.textContent = st;
+      opt.value = loc;
+      opt.textContent = loc;
       citySelect.appendChild(opt);
     });
   }
 
+  // Packaging filter
   if (priceSelect) {
     const label = priceSelect.previousElementSibling;
-    if (label) label.textContent = "Packaging Unit";
+    if (label) label.textContent = "Packaging Type";
     priceSelect.innerHTML = `
-      <option value="all">All Packages</option>
-      <option value="box">Boxes / Cartons</option>
+      <option value="all">All Packaging</option>
+      <option value="box">Boxes & Cartons</option>
       <option value="crate">Crates (22 kg & 9 kg)</option>
     `;
-  }
-
-  const params = new URLSearchParams(window.location.search);
-  const initialCat = params.get("category");
-  if (initialCat && categorySelect && [...categorySelect.options].some((o) => o.value === initialCat)) {
-    categorySelect.value = initialCat;
   }
 
   function applyFilters() {
     const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
     const cat = categorySelect ? categorySelect.value : "all";
-    const stateOrCity = citySelect ? citySelect.value : "all";
+    const selectedLoc = citySelect ? citySelect.value : "all";
     const packUnit = priceSelect ? priceSelect.value : "all";
     const sortBy = sortSelect ? sortSelect.value : "default";
 
     let filtered = PRODUCTS.filter((p) => {
+      const fullLoc = `${p.city} (${p.state})`;
       const matchesQuery =
         !q ||
         p.name.toLowerCase().includes(q) ||
         p.city.toLowerCase().includes(q) ||
         p.state.toLowerCase().includes(q) ||
-        p.supplier.toLowerCase().includes(q) ||
-        p.categoryLabel.toLowerCase().includes(q);
-      const matchesCat = cat === "all" || p.category === cat;
-      const matchesLocation = stateOrCity === "all" || p.state === stateOrCity || p.city === stateOrCity;
-      const matchesPack = packUnit === "all" || p.unit === packUnit || (packUnit === "box" && p.unit === "carton");
+        p.supplier.toLowerCase().includes(q);
 
-      return matchesQuery && matchesCat && matchesLocation && matchesPack;
+      const matchesCat = cat === "all" || p.category === cat;
+      const matchesLoc = selectedLoc === "all" || fullLoc === selectedLoc;
+      const matchesPack =
+        packUnit === "all" ||
+        p.unit === packUnit ||
+        (packUnit === "box" && p.unit === "carton");
+
+      return matchesQuery && matchesCat && matchesLoc && matchesPack;
     });
 
     if (sortBy === "price-asc") {
@@ -415,8 +416,8 @@ function initMarketplace() {
     if (filtered.length === 0) {
       grid.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1;">
-          <h3>No matching produce lots found</h3>
-          <p>Try clearing your filters or search keywords.</p>
+          <h3>No matching lots found</h3>
+          <p>Try clearing your search terms or filters.</p>
           <button type="button" class="btn btn-primary btn-sm" id="empty-reset-btn">Reset All Filters</button>
         </div>
       `;
@@ -442,8 +443,10 @@ function initMarketplace() {
       el.addEventListener("change", applyFilters);
     }
   });
+
   resetBtn?.addEventListener("click", resetFilters);
 
+  // Initial render
   applyFilters();
 }
 
