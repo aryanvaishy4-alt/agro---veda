@@ -297,22 +297,6 @@ function showToast(message) {
   }, 2600);
 }
 
-async function sendOrderDeskEmail(payload) {
-  try {
-    const response = await fetch(FORMSUBMIT_ENDPOINT, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
-    return response.ok;
-  } catch (err) {
-    console.error("Order Desk email error:", err);
-    return false;
-  }
-}
 
 function createProductCardHTML(p) {
   const packInfo = p.packBreakdown
@@ -742,6 +726,7 @@ function renderDrawerContent() {
       <span>Estimated Wholesale Value</span>
       <span>${formatINR(estimatedTotal)}</span>
     </div>
+    <form id="enquiry-checkout-form" style="display:grid; gap:8px;">
     <input type="text" id="enq-business" class="input" placeholder="Your Business / Shop Name *" required />
       <input type="email" id="enq-email" class="input" placeholder="Customer Email Address *" required />
       <input type="text" id="enq-city" class="input" placeholder="Delivery City (e.g., Bargarh) *" required />
@@ -750,14 +735,18 @@ function renderDrawerContent() {
     </form>
   `;
 
-  document.getElementById("enquiry-checkout-form")?.addEventListener("submit", async (e) => {
+  document.getElementById("enquiry-checkout-form")?.addEventListener("submit", (e) => {
     e.preventDefault();
-    const businessName = document.getElementById("enq-business").value.trim();
-    const email = document.getElementById("enq-email").value.trim();
-    const city = document.getElementById("enq-city").value.trim();
-    const phone = document.getElementById("enq-phone").value.trim();
+    const businessName = document.getElementById("enq-business")?.value.trim() || "";
+    const email = document.getElementById("enq-email")?.value.trim() || "";
+    const city = document.getElementById("enq-city")?.value.trim() || "";
+    const phone = document.getElementById("enq-phone")?.value.trim() || "";
     const submitBtn = document.getElementById("enq-submit-btn");
-    if (!businessName || !email || !city || !phone) return;
+
+    if (!businessName || !email || !city || !phone) {
+      alert("Please fill in all details.");
+      return;
+    }
 
     if (submitBtn) {
       submitBtn.disabled = true;
@@ -788,20 +777,6 @@ function renderDrawerContent() {
       )
       .join("\n");
 
-    await sendOrderDeskEmail({
-      _subject: `AGRO VEDA Order Desk — ${refId} (${businessName})`,
-      replyto: email,
-      "Order Reference": refId,
-      "Business / Shop Name": businessName,
-      "Customer Email": email,
-      "Phone / WhatsApp": phone,
-      "Delivery City": city,
-      "Total Net Weight": `${totalKg} kg`,
-      "Estimated Wholesale Value": formatINR(estimatedTotal),
-      "Ordered Items": itemsText,
-      "Submitted At": new Date().toLocaleString("en-IN"),
-    });
-
     const record = {
       refId,
       businessName,
@@ -815,12 +790,28 @@ function renderDrawerContent() {
       items: detailedItems,
     };
 
+    // 1. Immediately update UI and storage so clicking NEVER freezes
     const history = getHistory();
     history.unshift(record);
     localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
     saveCart([]);
     switchDrawerTab("history");
     showToast(`Order ${record.refId} submitted!`);
+
+    // 2. Dispatch email in background (does not block button reaction)
+    sendOrderDeskEmail({
+      _subject: `AGRO VEDA Order Desk — ${refId} (${businessName})`,
+      replyto: email,
+      "Order Reference": refId,
+      "Business / Shop Name": businessName,
+      "Customer Email": email,
+      "Phone / WhatsApp": phone,
+      "Delivery City": city,
+      "Total Net Weight": `${totalKg} kg`,
+      "Estimated Wholesale Value": formatINR(estimatedTotal),
+      "Ordered Items": itemsText,
+      "Submitted At": new Date().toLocaleString("en-IN"),
+    });
   });
 }
 
