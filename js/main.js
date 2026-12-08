@@ -742,8 +742,7 @@ function renderDrawerContent() {
       <span>Estimated Wholesale Value</span>
       <span>${formatINR(estimatedTotal)}</span>
     </div>
-    <input type="email" id="enq-email" class="input" placeholder="Customer Email Address *" required />
-      <input type="text" id="enq-business" class="input" placeholder="Your Business / Shop Name *" required />
+    <input type="text" id="enq-business" class="input" placeholder="Your Business / Shop Name *" required />
       <input type="email" id="enq-email" class="input" placeholder="Customer Email Address *" required />
       <input type="text" id="enq-city" class="input" placeholder="Delivery City (e.g., Bargarh) *" required />
       <input type="tel" id="enq-phone" class="input" placeholder="Phone / WhatsApp Number *" required />
