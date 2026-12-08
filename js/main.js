@@ -232,7 +232,7 @@ const PRODUCTS = [
 const CART_KEY = "agroveda_order_desk_cart";
 const HISTORY_KEY = "agroveda_order_desk_history";
 const CONTACT_KEY = "agroveda_contact_messages";
-const ORDER_DESK_EMAIL = "aryan.vaishy4@gamil.com";
+const ORDER_DESK_EMAIL = "aryan.vaishy4@gmail.com";
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${ORDER_DESK_EMAIL}`;
 
 async function sendOrderDeskEmail(payload) {
