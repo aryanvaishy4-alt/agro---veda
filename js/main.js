@@ -234,7 +234,7 @@ const HISTORY_KEY = "agroveda_order_desk_history";
 const CONTACT_KEY = "agroveda_contact_messages";
 const ORDER_DESK_EMAIL = "aryan.vaishy4@gmail.com";
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${ORDER_DESK_EMAIL}`;
-const WEB3FORMS_ACCESS_KEY = "ba533cbb-1684-415b-9efd-c25bba675f03";
+const WEB3FORMS_ACCESS_KEY = "a73e0ec6-7718-43bc-8b6a-31180c22cd9a";
 
 async function sendOrderDeskEmail(payload) {
   try {
