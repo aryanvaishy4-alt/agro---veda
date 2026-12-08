@@ -234,18 +234,23 @@ const HISTORY_KEY = "agroveda_order_desk_history";
 const CONTACT_KEY = "agroveda_contact_messages";
 const ORDER_DESK_EMAIL = "aryan.vaishy4@gmail.com";
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${ORDER_DESK_EMAIL}`;
+const WEB3FORMS_ACCESS_KEY = "ba533cbb-1684-415b-9efd-c25bba675f03";
 
 async function sendOrderDeskEmail(payload) {
   try {
-    const response = await fetch(FORMSUBMIT_ENDPOINT, {
+    const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        ...payload,
+      }),
     });
-    return response.ok;
+    const result = await response.json();
+    return result.success;
   } catch (err) {
     console.error("Order Desk email error:", err);
     return false;
